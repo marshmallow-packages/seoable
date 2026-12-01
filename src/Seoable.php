@@ -284,7 +284,7 @@ class Seoable
 
     public static function resolveModel(Model $model)
     {
-        if (!$model->fresh() && request()->resourceId) {
+        if (!$model->exists && request()->resourceId) {
             $model = get_class($model)::findOrFail(request()->resourceId);
         }
         return $model;
